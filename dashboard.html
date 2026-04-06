@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+
+/* simple style + animation (table kabhi hide nahi hoga) */
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: #1e293b;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid gray;
+}
+
+th {
+    background: #3b82f6;
+}
+
+tr {
+    animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+button {
+    padding: 10px;
+    background: #3b82f6;
+    border: none;
+    color: white;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Hotel Dashboard</h1>
+
+<h3>Total Bookings: {{ total }}</h3>
+
+<a href="/booking"><button>+ Book Room</button></a>
+
+<!-- 🔥 TABLE FIXED (HAMESHA DIKHEGA) -->
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Room</th>
+<th>Check-in</th>
+<th>Check-out</th>
+<th>Bill</th>
+<th>Action</th>
+</tr>
+
+<!-- DATA LOOP (EMPTY HO YA NA HO TABLE DIKHEGA) -->
+{% for b in bookings %}
+<tr>
+<td>{{ b[0] }}</td>
+<td>{{ b[1] }}</td>
+<td>{{ b[2] }}</td>
+<td>{{ b[3] }}</td>
+<td>{{ b[4] }}</td>
+<td>{{ b[5] }}</td>
+<td>
+<a href="/edit/{{ b[0] }}">Edit</a> |
+<a href="/delete/{{ b[0] }}">Delete</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

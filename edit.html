@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Edit Booking</h1>
+
+<form action="/update/{{ b[0] }}" method="post">
+
+<input type="text" name="name" value="{{ b[1] }}">
+
+<select name="room">
+<option {{ 'selected' if b[2]=='AC' }}>AC</option>
+<option {{ 'selected' if b[2]=='Non-AC' }}>Non-AC</option>
+<option {{ 'selected' if b[2]=='Deluxe' }}>Deluxe</option>
+</select>
+
+<input type="datetime-local" name="checkin" value="{{ b[3] }}">
+<input type="datetime-local" name="checkout" value="{{ b[4] }}">
+
+<button type="submit">Update</button>
+
+</form>
+
+</body>
+</html>

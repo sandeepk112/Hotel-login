@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking</title>
+
+<style>
+
+/* BACKGROUND */
+body {
+    margin: 0;
+    font-family: Arial;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BOOKING BOX */
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 320px;
+    backdrop-filter: blur(10px);
+
+    /* ENTRY ANIMATION */
+    animation: slideUp 0.7s ease;
+}
+
+/* ANIMATION */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INPUT */
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    width: 95%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2563eb;
+    transform: scale(1.05);
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 15px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>🛏️ Room Booking</h2>
+
+<form action="/book" method="post">
+
+<input type="text" name="name" placeholder="Customer Name" required>
+
+<select name="room">
+<option value="AC">AC - ₹200/hour</option>
+<option value="Non-AC">Non-AC - ₹100/hour</option>
+<option value="Deluxe">Deluxe - ₹300/hour</option>
+</select>
+
+<label style="display:block;">Check-in</label>
+<input type="datetime-local" name="checkin" required>
+
+<label style="display:block;">Check-out</label>
+<input type="datetime-local" name="checkout" required>
+
+<button type="submit">Book Room</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
